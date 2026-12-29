@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TikTok Favorites Capture</title>
+    <style>
+      body {
+        width: 320px;
+        margin: 0;
+        padding: 16px;
+        font-family: Arial, sans-serif;
+        background: #111827;
+        color: #f9fafb;
+      }
+      h3 {
+        margin: 0 0 12px;
+        font-size: 18px;
+      }
+      p {
+        margin: 0 0 14px;
+        line-height: 1.45;
+        color: #d1d5db;
+      }
+      button {
+        border: none;
+        border-radius: 999px;
+        background: #ff0050;
+        color: white;
+        font-weight: 700;
+        padding: 10px 14px;
+        cursor: pointer;
+        width: 100%;
+      }
+      .secondary {
+        background: #374151;
+      }
+      label {
+        display: block;
+        margin: 12px 0 6px;
+        font-size: 12px;
+        color: #cbd5e1;
+      }
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 8px;
+        border: 1px solid #475569;
+        background: #0f172a;
+        color: white;
+        padding: 8px 10px;
+        margin-bottom: 10px;
+      }
+      #status {
+        margin-top: 12px;
+        min-height: 20px;
+        color: #a7f3d0;
+        font-size: 13px;
+      }
+      #versionLabel {
+        margin: -6px 0 10px;
+        color: #94a3b8;
+        font-size: 11px;
+      }
+      #server {
+        margin-top: 12px;
+        color: #cbd5e1;
+        font-size: 12px;
+      }
+      #server summary {
+        cursor: pointer;
+      }
+      #serverState {
+        margin: 8px 0 4px;
+        color: #94a3b8;
+        line-height: 1.4;
+      }
+      label.check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      label.check input {
+        width: auto;
+        margin: 0;
+      }
+      #diagnostics {
+        margin-top: 10px;
+        color: #cbd5e1;
+        font-size: 11px;
+      }
+      #diagnostics summary {
+        cursor: pointer;
+      }
+      #diagnostics pre {
+        max-height: 180px;
+        overflow: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        color: #e2e8f0;
+        font: 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>TikTok Favorites</h3>
+    <div id="versionLabel">Version loading...</div>
+    <p>Capture everything or only videos newer than the last processed one.</p>
+    <div id="latestVideoIdLabel" style="margin-bottom: 10px; color: #cbd5e1; font-size: 12px;">Latest known ID: loading...</div>
+    <button id="captureAllBtn">Capture all</button>
+    <button id="captureNewBtn" class="secondary" style="margin-top: 10px;">Capture new</button>
+    <div id="status"></div>
+    <details id="server">
+      <summary>Library server</summary>
+      <div id="serverState">Checking...</div>
+      <label for="serverUrl">Library address</label>
+      <input id="serverUrl" type="text" placeholder="192.168.1.20:8765" />
+      <button id="testServer" class="secondary">Test this address</button>
+      <label for="accountName">Your name</label>
+      <input id="accountName" type="text" autocomplete="off" placeholder="as the library lists it" />
+      <label for="accountPin">PIN</label>
+      <input id="accountPin" type="password" inputmode="numeric" autocomplete="off" />
+      <button id="signIn" class="secondary" style="margin-top: 8px;">Sign in</button>
+      <button id="signOut" class="secondary" style="margin-top: 8px;" hidden>Sign out</button>
+    </details>
+    <details id="diagnostics" hidden>
+      <summary>Capture diagnostics</summary>
+      <pre id="diagnosticsText"></pre>
+    </details>
+    <script src="popup.js"></script>
+  </body>
+</html>
